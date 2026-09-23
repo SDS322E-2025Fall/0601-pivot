@@ -1,6 +1,6 @@
 library(tidyverse)
 
-# pivot longer
+# pivot_longer()
 df <- tibble(
   id = c("A", "B", "C"),
   bp1 = c(100, 140, 120),
@@ -10,25 +10,20 @@ df <- tibble(
 df |> pivot_longer(cols = ..., names_to = ..., values_to = ...)
 
 ######################################################################
-######################################################################
-# Your time
-
+# Your time (1/2)
 df <- billboard |>
   select(artist, track,  wk1, wk2) |>
   head(5)
 
-df |>
-  pivot_longer(cols = ..., names_to = ..., values_to = ...)
+# reshape the `df` data into the long form
+
+
+df2 <- billboard |> head(5) 
+
+# (bonus) What if we want to do the pivot on all the weeks? 
 
 ######################################################################
-######################################################################
-# What would you do if you want to pivot all the week columns (`wk1`, `wk2`, ..., `wk76`) longer?
-billboard |>
-  head(5) |>
-  pivot_longer(cols = ..., names_to = "week", values_to = "rank")
-
-######################################################################
-######################################################################
+# pivot_wider()
 df <- tibble(
   id = c("A", "B", "B", "A", "A"),
   measurement = c("bp1", "bp1", "bp2", "bp2", "bp3"),
@@ -38,30 +33,11 @@ df <- tibble(
 df |> pivot_wider(names_from = ..., values_from = ...)
 
 ######################################################################
-######################################################################
-# Your time
-# Practice `pivot_wider()` to get back the original `df`
-df <- billboard |>
-  select(artist, track,  wk1, wk2) |>
-  head(5) |>
-  pivot_longer(cols = c(wk1, wk2), names_to = "week", values_to = "rank")
-
-df |>
-  pivot_wider(names_from = ..., values_from = ...)
-
-######################################################################
-######################################################################
-# the anscombe example
+# Your time(2/2)
 dt <- rownames_to_column(anscombe, var = "id") |>
   as_tibble()
 
-dt2 <- dt |>
-  pivot_...(...) |>
-  ...(variable, into = c("type", "set"), sep = 1) |>
-  pviot_...(...)
+# your data reshaping code
 
-dt2 |>
-  ggplot(aes(x = x, y = y)) +
-  geom_point() +
-  geom_smooth(method = "lm") +
-  facet_wrap(vars(set), ncol = 2)
+
+# your ggplot2 code
